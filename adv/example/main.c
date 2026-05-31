@@ -44,11 +44,11 @@ static void draw_lcd_demo(void)
     lcd_draw_pixel(display_width - 1, display_height - 1, COLOR_RED);
 
     lcd_set_font(FONT_SMALL);
-    lcd_draw_text(8, 3, "Cardputer ADV LCD demo", COLOR_WHITE);
+    lcd_draw_text(8, 3, "Cardputer ADV LCD demo", COLOR_WHITE, FONT_DEFAULT);
 
     lcd_fill_rect(8, 30, 74, 34, COLOR_DARKCYAN);
     lcd_draw_rect(8, 30, 74, 34, COLOR_CYAN);
-    lcd_draw_text(18, 42, "RECT", COLOR_WHITE);
+    lcd_draw_text(18, 42, "RECT", COLOR_WHITE, FONT_DEFAULT);
 
     lcd_draw_circle(118, 47, 18, COLOR_YELLOW);
     lcd_fill_circle(164, 47, 16, COLOR_GREEN);
@@ -61,8 +61,8 @@ static void draw_lcd_demo(void)
     lcd_draw_rect(100, 83, 18, 18, COLOR_WHITE);
 
     lcd_set_font(FONT_XTRA_SMALL);
-    lcd_draw_char(124, 86, '*', COLOR_YELLOW);
-    lcd_draw_text(136, 87, "blit", COLOR_LIGHTGREY);
+    lcd_draw_char(124, 86, '*', COLOR_YELLOW, FONT_DEFAULT);
+    lcd_draw_text(136, 87, "blit", COLOR_LIGHTGREY, FONT_DEFAULT);
 
     lcd_set_font(FONT_MEDIUM);
     const char *message = "Hello World";
@@ -74,7 +74,7 @@ static void draw_lcd_demo(void)
     }
     uint16_t text_x = (display_width - text_width) / 2U;
     uint16_t text_y = (uint16_t)(display_height - lcd_get_font_height() - 10U);
-    lcd_draw_text(text_x, text_y, message, COLOR_WHITE);
+    lcd_draw_text(text_x, text_y, message, COLOR_WHITE, FONT_DEFAULT);
 
     lcd_swap();
     ESP_LOGI(TAG, "LCD demo drawn");
